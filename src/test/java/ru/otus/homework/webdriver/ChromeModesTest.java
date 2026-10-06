@@ -45,6 +45,7 @@ class ChromeModesTest {
             TrainingPage page = new TrainingPage(driver).open();
 
             assertThat(page.openModalButtonLabel()).isEqualTo("Открыть модальное окно");
+            assertThat(page.isModalShown()).isFalse();
             page.openModal();
 
             assertThat(page.isModalDisplayed()).isTrue();

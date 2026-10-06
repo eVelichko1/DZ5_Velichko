@@ -1,6 +1,7 @@
 package ru.otus.homework.webdriver.pages;
 
 import java.time.Duration;
+import java.util.List;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
@@ -73,6 +74,11 @@ public class TrainingPage {
         WebElement button = wait.until(ExpectedConditions.elementToBeClickable(OPEN_MODAL));
         scrollIntoView(button);
         button.click();
+    }
+
+    public boolean isModalShown() {
+        List<WebElement> modals = driver.findElements(MODAL);
+        return !modals.isEmpty() && modals.get(0).isDisplayed();
     }
 
     public boolean isModalDisplayed() {
