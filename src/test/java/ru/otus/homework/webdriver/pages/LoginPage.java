@@ -59,7 +59,11 @@ public class LoginPage {
 
     public String loggedInAs() {
         wait.until(ExpectedConditions.urlContains("/secure"));
-        return wait.until(ExpectedConditions.visibilityOfElementLocated(LOGGED_IN)).getText().trim();
+        wait.until(ExpectedConditions.visibilityOfElementLocated(LOGGED_IN));
+        Object text = ((JavascriptExecutor) driver).executeScript(
+                "return document.querySelector('p span#username').parentElement.innerText;"
+        );
+        return text == null ? "" : text.toString().trim();
     }
 
     private void scrollIntoView(WebElement element) {

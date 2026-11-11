@@ -1,21 +1,24 @@
 package ru.otus.homework.webdriver.driver;
 
+import io.github.bonigarcia.wdm.WebDriverManager;
 import java.time.Duration;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 
-/**
- * Создаёт ChromeDriver с опцией, которую требует конкретный сценарий.
- * Общие флаги нужны, чтобы Chrome стабильно стартовал в Linux-контейнере
- * и не меняют запрошенный режим.
- */
 public final class ChromeDriverFactory {
+
+    private static final Logger log = LogManager.getLogger(ChromeDriverFactory.class);
 
     private ChromeDriverFactory() {
     }
 
     public static WebDriver create(ChromeLaunchMode mode) {
+        log.info("WebDriverManager подготавливает ChromeDriver, режим {}", mode);
+        WebDriverManager.chromedriver().setup();
+
         ChromeOptions options = new ChromeOptions();
         options.addArguments(
                 "--no-sandbox",
@@ -39,6 +42,7 @@ public final class ChromeDriverFactory {
         WebDriver driver = new ChromeDriver(options);
         driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(30));
         driver.manage().timeouts().scriptTimeout(Duration.ofSeconds(15));
+        log.info("Chrome запущен в режиме {}", mode);
         return driver;
     }
 }
