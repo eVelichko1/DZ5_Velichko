@@ -15,59 +15,51 @@ import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
 import ru.otus.homework.webdriver.driver.ChromeDriverFactory;
 import ru.otus.homework.webdriver.driver.ChromeLaunchMode;
-import ru.otus.homework.webdriver.pages.TrainingPage;
-import ru.otus.homework.webdriver.support.Colors;
+import ru.otus.homework.webdriver.pages.DialogPage;
+import ru.otus.homework.webdriver.pages.InputsPage;
+import ru.otus.homework.webdriver.pages.LoginPage;
 
 class ChromeModesTest {
 
-    private static final String ENTERED_TEXT = "ОТУС";
-    private static final String NAME = "фыв";
-    private static final String EMAIL = "asdf@sdfg.rt";
-    private static final String EXPECTED_MESSAGE =
-            "Форма отправлена с именем: " + NAME + " и email: " + EMAIL;
+    private static final String NUMBER = "42";
+    private static final String USERNAME = "tomsmith";
+    private static final String PASSWORD = "SuperSecretPassword!";
 
     @Test
-    @DisplayName("Headless: текст в поле ввода совпадает с «ОТУС»")
-    void textInputMatchesEnteredValueInHeadlessChrome() {
+    @DisplayName("Headless: в поле ввода значение 42")
+    void numberInputMatchesEnteredValueInHeadlessChrome() {
         withChrome(ChromeLaunchMode.HEADLESS, driver -> {
-            TrainingPage page = new TrainingPage(driver).open();
+            InputsPage page = new InputsPage(driver).open();
 
-            String actual = page.enterText(ENTERED_TEXT);
-
-            assertThat(actual).isEqualTo(ENTERED_TEXT);
+            assertThat(page.enterNumber(NUMBER)).isEqualTo(NUMBER);
         });
     }
 
     @Test
-    @DisplayName("Киоск: по кнопке «Открыть модальное окно» открывается модальное окно")
+    @DisplayName("Киоск: по кнопке Open modal dialog открывается модальное окно")
     void modalOpensInKioskMode() {
         withChrome(ChromeLaunchMode.KIOSK, driver -> {
-            TrainingPage page = new TrainingPage(driver).open();
+            DialogPage page = new DialogPage(driver).open();
 
-            assertThat(page.openModalButtonLabel()).isEqualTo("Открыть модальное окно");
-            assertThat(page.isModalShown()).isFalse();
+            assertThat(page.openModalButtonLabel()).isEqualTo("Open modal dialog");
+            assertThat(page.isModalOpen()).isFalse();
             page.openModal();
 
-            assertThat(page.isModalDisplayed()).isTrue();
-            assertThat(page.modalHeading()).isEqualTo("Это модальное окно");
+            assertThat(page.isModalOpen()).isTrue();
+            assertThat(page.modalTitle()).isEqualTo("Modal dialog");
         });
     }
 
     @Test
-    @DisplayName("Полный экран: после отправки формы появляется зелёное сообщение")
-    void formShowsGreenMessageInFullscreen() {
+    @DisplayName("Полный экран: после входа видно Logged in as tomsmith")
+    void secureAreaShowsLoggedInUserInFullscreen() {
         withChrome(ChromeLaunchMode.FULL_SCREEN, driver -> {
-            TrainingPage page = new TrainingPage(driver).open();
+            LoginPage page = new LoginPage(driver).open();
 
-            assertThat(page.submitButtonLabel()).isEqualTo("Отправить");
-            page.submitForm(NAME, EMAIL);
+            assertThat(page.submitButtonLabel()).isEqualTo("Login");
+            page.login(USERNAME, PASSWORD);
 
-            assertThat(page.dynamicMessage()).isEqualTo(EXPECTED_MESSAGE);
-
-            String background = page.messageBackgroundColor();
-            assertThat(Colors.isGreen(background))
-                    .as("Динамическое сообщение должно быть на зелёном фоне, фактический фон: %s", background)
-                    .isTrue();
+            assertThat(page.loggedInAs()).isEqualTo("Logged in as " + USERNAME);
         });
     }
 
