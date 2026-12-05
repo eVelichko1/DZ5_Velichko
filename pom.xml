@@ -14,7 +14,7 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <maven.compiler.release>21</maven.compiler.release>
-        <selenium.version>4.50.0</selenium.version>
+        <selenium.version>4.54.0</selenium.version>
         <junit.version>5.13.4</junit.version>
         <assertj.version>3.27.7</assertj.version>
         <webdrivermanager.version>6.4.0</webdrivermanager.version>

@@ -65,7 +65,7 @@ class LargeFormTest {
         String password = TestParameters.password();
         String confirmation = TestParameters.passwordConfirmation();
 
-        log.info("Логин и пароль прочитаны из параметров запуска");
+        log.info("Логин и пароль получены");
         PasswordConfirmation.requireMatch(password, confirmation);
         log.info(PASSWORDS_MATCH);
 
