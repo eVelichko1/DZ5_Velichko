@@ -8,7 +8,7 @@
     <artifactId>webdriver-homework</artifactId>
     <version>1.0.0</version>
     <name>WebDriver homework</name>
-    <description>Проверки the-internet.herokuapp.com в разных режимах Chrome</description>
+    <description>Автотест большой формы и проверки the-internet.herokuapp.com</description>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
