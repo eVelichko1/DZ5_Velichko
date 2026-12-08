@@ -2,7 +2,6 @@
 
 Сайт [https://the-internet.herokuapp.com](https://the-internet.herokuapp.com).
 
-Нужны Java 21 и Maven. ChromeDriver и зависимости Maven скачивает сам, отдельно ставить драйвер не нужно.
 
 ## Первый автотест: большая форма
 
@@ -14,28 +13,6 @@
 4. Заполняются все поля формы.
 5. Браузерная проверка не пропускает некорректный email и возраст больше 120.
 6. После Submit таблица на странице сравнивается с отправленными значениями. Пароль сайт показывает звёздочками той же длины.
-
-Логин — это email учётной записи. В репозитории его нет, значения передаются при запуске:
-
-```bash
-mvn test -Dlogin=student@example.com -Dpassword=Secret123 -DpasswordConfirm=Secret123
-```
-
-Те же значения можно передать переменными окружения `LOGIN`, `PASSWORD` и `PASSWORD_CONFIRM`. Подтверждение также принимается свойством `password.confirm`.
-
-Логи пишутся в консоль и в файл `logs/webdriver-test.log`. Каталог `logs/` в репозиторий не входит. Сам пароль в лог не попадает.
-
-Другой хост стенда:
-
-```bash
-mvn test -Dbase.url=https://другой-хост -Dlogin=student@example.com -Dpassword=Secret123 -DpasswordConfirm=Secret123
-```
-
-Только сценарий формы:
-
-```bash
-mvn test -Dtest=LargeFormTest -Dlogin=student@example.com -Dpassword=Secret123 -DpasswordConfirm=Secret123
-```
 
 ## Сценарии режимов Chrome
 
