@@ -6,7 +6,7 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 
-public class InputsPage extends BasePage<InputsPage> {
+public class InputsPage extends BasePage {
 
     private static final By NUMBER = By.cssSelector("input[type='number']");
 
@@ -22,11 +22,6 @@ public class InputsPage extends BasePage<InputsPage> {
     @Override
     protected void waitForPage() {
         wait.until(ExpectedConditions.visibilityOfElementLocated(NUMBER));
-    }
-
-    @Override
-    protected InputsPage self() {
-        return this;
     }
 
     public void enterNumber(String value) {

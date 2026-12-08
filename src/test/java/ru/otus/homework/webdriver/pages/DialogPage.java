@@ -6,7 +6,7 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 
-public class DialogPage extends BasePage<DialogPage> {
+public class DialogPage extends BasePage {
 
     private static final By OPEN_MODAL = By.id("open-modal");
     private static final By MODAL_TITLE = By.id("modal-title");
@@ -23,11 +23,6 @@ public class DialogPage extends BasePage<DialogPage> {
     @Override
     protected void waitForPage() {
         wait.until(ExpectedConditions.visibilityOfElementLocated(OPEN_MODAL));
-    }
-
-    @Override
-    protected DialogPage self() {
-        return this;
     }
 
     public String openModalButtonLabel() {

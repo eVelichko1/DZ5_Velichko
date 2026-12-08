@@ -100,7 +100,8 @@ class LargeFormTest {
         String password = TestParameters.password();
         String wrongConfirmation = password + "x";
 
-        LargeFormPage page = new LargeFormPage(driver).open();
+        LargeFormPage page = new LargeFormPage(driver);
+        page.open();
         log.info("Открыта форма, сверяю пароль с заведомо другим подтверждением");
         assertThat(PasswordConfirmation.matches(password, wrongConfirmation)).isFalse();
         assertThatThrownBy(() -> PasswordConfirmation.requireMatch(password, wrongConfirmation))
@@ -115,7 +116,8 @@ class LargeFormTest {
     @Test
     @DisplayName("Браузер не отправляет форму с некорректным email")
     void invalidEmailStaysOnTheForm() {
-        LargeFormPage page = new LargeFormPage(driver).open();
+        LargeFormPage page = new LargeFormPage(driver);
+        page.open();
         page.setEmail("not-an-email");
 
         log.info("Email не прошёл проверку браузера: {}", page.emailValidationMessage());
@@ -130,7 +132,8 @@ class LargeFormTest {
     @Test
     @DisplayName("Браузер не отправляет форму, если возраст больше 120")
     void ageAboveMaximumStaysOnTheForm() {
-        LargeFormPage page = new LargeFormPage(driver).open();
+        LargeFormPage page = new LargeFormPage(driver);
+        page.open();
         page.setAge("121");
 
         log.info("Возраст не прошёл проверку браузера: {}", page.ageValidationMessage());

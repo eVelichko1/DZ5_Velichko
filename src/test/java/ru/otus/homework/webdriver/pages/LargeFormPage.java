@@ -15,7 +15,7 @@ import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import ru.otus.homework.webdriver.form.FormData;
 
-public class LargeFormPage extends BasePage<LargeFormPage> {
+public class LargeFormPage extends BasePage {
 
     private static final By FORM = By.id("large-form");
     private static final By HEADING = By.cssSelector("#content h3");
@@ -49,11 +49,6 @@ public class LargeFormPage extends BasePage<LargeFormPage> {
     protected void waitForPage() {
         wait.until(ExpectedConditions.visibilityOfElementLocated(FORM));
         wait.until(ExpectedConditions.visibilityOfElementLocated(SUBMIT));
-    }
-
-    @Override
-    protected LargeFormPage self() {
-        return this;
     }
 
     public String heading() {

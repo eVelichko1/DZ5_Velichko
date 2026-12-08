@@ -6,7 +6,7 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 
-public class LoginPage extends BasePage<LoginPage> {
+public class LoginPage extends BasePage {
 
     private static final By USERNAME = By.id("username");
     private static final By PASSWORD = By.id("password");
@@ -25,11 +25,6 @@ public class LoginPage extends BasePage<LoginPage> {
     @Override
     protected void waitForPage() {
         wait.until(ExpectedConditions.visibilityOfElementLocated(USERNAME));
-    }
-
-    @Override
-    protected LoginPage self() {
-        return this;
     }
 
     /**

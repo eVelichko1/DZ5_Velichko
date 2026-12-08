@@ -10,7 +10,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
  * Общие действия страниц стенда. Хост один на все страницы и подменяется
  * свойством {@code base.url}, путь и ожидание готовности задаёт конкретная страница.
  */
-public abstract class BasePage<T extends BasePage<T>> {
+public abstract class BasePage {
 
     public static final String DEFAULT_HOST = "https://the-internet.herokuapp.com";
     private static final String HOST_PROPERTY = "base.url";
@@ -27,12 +27,9 @@ public abstract class BasePage<T extends BasePage<T>> {
 
     protected abstract void waitForPage();
 
-    protected abstract T self();
-
-    public T open() {
+    public void open() {
         driver.get(url());
         waitForPage();
-        return self();
     }
 
     public String url() {
